@@ -24,9 +24,25 @@
   → 확인 질문 통과 시 "설명할 수 있음"
 ```
 
+## 로컬 실행
+
+필요한 것: Java 21, Docker
+
+1. 프로젝트 루트에 `.env` 파일을 만듭니다.
+   ```
+   DB_NAME=feynote
+   DB_USERNAME=feynote
+   DB_PASSWORD=원하는비밀번호
+   ```
+2. DB를 띄웁니다: `docker compose up -d`
+3. 서버를 실행합니다: `./gradlew bootRun`
+4. http://localhost:8080/actuator/health 에서 `{"status":"UP"}`이 보이면 성공입니다.
+
+> 로컬 DB는 5433 포트를 씁니다(다른 프로젝트의 5432와 겹치지 않게).
+
 ## 기술 스택
 
-- Backend: Java 17, Spring Boot
+- Backend: Java 21, Spring Boot 4
 - Database: PostgreSQL
 - Infra: Docker
 - AI: LLM (모델 선정 중)

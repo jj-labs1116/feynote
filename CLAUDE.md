@@ -17,7 +17,7 @@
 
 ## 기술 스택
 
-- Java 17 + Spring Boot
+- Java 21 + Spring Boot 4
 - PostgreSQL
 - Docker
 - LLM: 미정 (로컬 Ollama vs 외부 API)
