@@ -9,11 +9,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 @Component //이해하기
-public class UploadFileValidator {
+public class UploadFileValidator { //클래스 : 업로드 파일 검사기(검증기)
     private static final byte[] PDF_SIGNATURE = "%PDF-".getBytes(StandardCharsets.US_ASCII);
 
 
-    public void validate(MultipartFile file){
+    public void validate(MultipartFile file){ // 메서드 : 검증해라
         try (InputStream fileStream = file.getInputStream()){
             byte[] signature = fileStream.readNBytes(PDF_SIGNATURE.length);
             if (!Arrays.equals(signature, PDF_SIGNATURE)){

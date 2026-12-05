@@ -1,0 +1,19 @@
+package com.feynote.feynote.security.upload;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockMultipartFile;
+
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+class UploadFileValidatorTest {
+    @Test
+    void PDF가_아니면_예외가_발생한다(){
+        UploadFileValidator validator = new UploadFileValidator();
+        MockMultipartFile notPdfFile = new MockMultipartFile("file","hello".getBytes(StandardCharsets.UTF_8));
+        assertThrows(InvalidUploadFileException.class, () -> validator.validate(notPdfFile));
+    }
+
+}
