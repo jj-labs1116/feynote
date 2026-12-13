@@ -27,4 +27,11 @@ public class PaperService {
                         .map(PaperResponse::from)
                         .toList();
     }
+
+    @Transactional(readOnly = true)
+    public PaperResponse findById(Long id) {
+        Paper paper = paperRepository.findById(id)
+                .orElseThrow(() -> new PaperNotFoundException(id));
+        return PaperResponse.from(paper);
+    }
 }

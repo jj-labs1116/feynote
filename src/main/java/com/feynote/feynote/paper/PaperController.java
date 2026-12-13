@@ -26,5 +26,8 @@ public class PaperController {
         return paperService.findAll();
     }
 
-
+    @GetMapping("/{id}")
+    public PaperResponse findById(@PathVariable Long id) {
+        return paperService.findById(id);
+    }
 }
