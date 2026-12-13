@@ -16,4 +16,11 @@ class UploadFileValidatorTest {
         assertThrows(InvalidUploadFileException.class, () -> validator.validate(notPdfFile));
     }
 
+    @Test
+    void PDF가_맞으면_통과한다(){
+        UploadFileValidator validator = new UploadFileValidator();
+        MockMultipartFile pdfFile = new MockMultipartFile("file","%PDF-1.4".getBytes(StandardCharsets.UTF_8));
+        assertDoesNotThrow(()-> validator.validate(pdfFile));
+    }
+
 }
