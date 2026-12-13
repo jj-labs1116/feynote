@@ -23,4 +23,11 @@ class UploadFileValidatorTest {
         assertDoesNotThrow(()-> validator.validate(pdfFile));
     }
 
+    @Test
+    void 빈_파일이면_예외가_발생한다(){
+        UploadFileValidator validator = new UploadFileValidator();
+        MockMultipartFile emptyFile = new MockMultipartFile("file","".getBytes(StandardCharsets.UTF_8));
+        assertThrows(InvalidUploadFileException.class, () -> validator.validate(emptyFile));
+    }
+
 }
