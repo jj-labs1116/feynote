@@ -27,7 +27,8 @@ class UploadFileValidatorTest {
     void 빈_파일이면_예외가_발생한다(){
         UploadFileValidator validator = new UploadFileValidator();
         MockMultipartFile emptyFile = new MockMultipartFile("file","".getBytes(StandardCharsets.UTF_8));
-        assertThrows(InvalidUploadFileException.class, () -> validator.validate(emptyFile));
+        InvalidUploadFileException exception = assertThrows(InvalidUploadFileException.class, () -> validator.validate(emptyFile));
+        assertEquals("빈 파일은 업로드할 수 없습니다.", exception.getMessage());
     }
 
 }
