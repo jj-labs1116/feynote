@@ -41,4 +41,12 @@ public class PaperService {
                 .orElseThrow(() -> new PaperNotFoundException(id));
         paperRepository.delete(paper);
     }
+
+    @Transactional
+    public PaperResponse update(Long id, PaperUpdateRequest request) {
+        Paper paper = paperRepository.findById(id)
+                .orElseThrow(() -> new PaperNotFoundException(id));
+        paper.update(request.title(), request.authors(), request.link());
+        return PaperResponse.from(paper);
+    }
 }

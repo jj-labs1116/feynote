@@ -36,4 +36,9 @@ public class PaperController {
         paperService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public PaperResponse update(@PathVariable Long id, @Valid @RequestBody PaperUpdateRequest request) {
+        return paperService.update(id, request);
+    }
 }

@@ -30,4 +30,9 @@ public class Paper {
         this.createdAt = LocalDateTime.now();
     }
 
+    public void update(String title, String authors, String link) {
+        this.title = title;
+        this.authors = authors;
+        this.link = link;
+    }
 }
