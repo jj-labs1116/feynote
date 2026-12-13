@@ -1,5 +1,6 @@
 package com.feynote.feynote.global.exception;
 
+import com.feynote.feynote.paper.PaperNotFoundException;
 import com.feynote.feynote.security.upload.InvalidUploadFileException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ProblemDetail;
@@ -24,6 +25,15 @@ class GlobalExceptionHandlerTest {
         ProblemDetail response = handler.handleMaxUploadSizeExceeded(exception);
         assertEquals(413, response.getStatus());
         assertEquals("파일 크기는 50MB를 넘을 수 없습니다.",response.getDetail());
+    }
+
+    @Test
+    void 없는_논문을_찾으면_상태코드404(){
+        GlobalExceptionHandler handler = new GlobalExceptionHandler();
+        PaperNotFoundException exception = new PaperNotFoundException(1L);
+        ProblemDetail response = handler.handlePaperNotFound(exception);
+        assertEquals(404, response.getStatus());
+        assertEquals("논문을 찾을 수 없습니다. id=1", response.getDetail());
     }
 
 }

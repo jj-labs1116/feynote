@@ -1,5 +1,6 @@
 package com.feynote.feynote.global.exception;
 
+import com.feynote.feynote.paper.PaperNotFoundException;
 import com.feynote.feynote.security.upload.InvalidUploadFileException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -17,5 +18,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ProblemDetail handleMaxUploadSizeExceeded(MaxUploadSizeExceededException e){
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONTENT_TOO_LARGE, "파일 크기는 50MB를 넘을 수 없습니다.");
+    }
+
+    @ExceptionHandler(PaperNotFoundException.class)
+    public ProblemDetail handlePaperNotFound(PaperNotFoundException e){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 }
