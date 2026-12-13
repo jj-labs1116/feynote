@@ -34,4 +34,11 @@ public class PaperService {
                 .orElseThrow(() -> new PaperNotFoundException(id));
         return PaperResponse.from(paper);
     }
+
+    @Transactional
+    public void deleteById(Long id) {
+        Paper paper = paperRepository.findById(id)
+                .orElseThrow(() -> new PaperNotFoundException(id));
+        paperRepository.delete(paper);
+    }
 }

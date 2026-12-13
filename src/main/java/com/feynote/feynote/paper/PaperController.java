@@ -30,4 +30,10 @@ public class PaperController {
     public PaperResponse findById(@PathVariable Long id) {
         return paperService.findById(id);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+        paperService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 }
