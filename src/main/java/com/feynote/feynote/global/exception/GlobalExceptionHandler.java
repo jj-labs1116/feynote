@@ -1,5 +1,6 @@
 package com.feynote.feynote.global.exception;
 
+import com.feynote.feynote.paper.InvalidArxivLinkException;
 import com.feynote.feynote.paper.PaperNotFoundException;
 import com.feynote.feynote.security.upload.InvalidUploadFileException;
 import org.springframework.http.HttpStatus;
@@ -23,5 +24,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(PaperNotFoundException.class)
     public ProblemDetail handlePaperNotFound(PaperNotFoundException e){
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidArxivLinkException.class)
+    public ProblemDetail handleInvalidArxivLink(InvalidArxivLinkException e){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 }

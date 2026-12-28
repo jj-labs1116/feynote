@@ -29,6 +29,17 @@ class ArxivLinkParserTest {
     })
     void rejectsOtherHosts(String link) {
         assertThatThrownBy(() -> ArxivLinkParser.extractId(link))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidArxivLinkException.class);
+    }
+
+    @ParameterizedTest
+    @DisplayName("논문 번호가 없는 arXiv 링크는 거절한다")
+    @ValueSource(strings = {
+            "https://arxiv.org/",
+            "https://arxiv.org/list/cs.AI/recent"
+    })
+    void rejectsLinksWithoutId(String link) {
+        assertThatThrownBy(() -> ArxivLinkParser.extractId(link))
+                .isInstanceOf(InvalidArxivLinkException.class);
     }
 }
