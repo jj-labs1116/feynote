@@ -1,18 +1,36 @@
+/*
+ * 색: 오래 봐도 눈이 편한 "따뜻한 짙은 회색" 테마.
+ * - 바탕은 너무 밝지도(눈부심) 너무 검지도(번짐) 않은 중간 어두움.
+ * - 글자는 순백(#fff) 대신 살짝 따뜻한 미색. 대비가 너무 세면 오래 볼 때 피곤하다.
+ * - 푸른빛을 줄이고 채도를 낮춘 파스텔만 포인트로 쓴다.
+ * 글자 대비: 본문 약 11:1, 흐린 글자 약 6:1 (읽기 기준 4.5:1 이상).
+ */
 :root {
-  --board: #1d4a3c;
-  --board-line: #7fa294;
-  --chalk: #f4f8f5;
-  --chalk-yellow: #f5dc6b;
-  --paper: #ffffff;
-  --ink: #17332a;
-  --ink-soft: #55695f;
-  --line: #d5dfd9;
-  --red: #b3372f;
+  --bg: #2a2c31; /* 본문 바탕 */
+  --sidebar: #25272b; /* 사이드탭 (본문보다 한 단계 어둡게) */
+  --surface: #33363c; /* 카드·상자 */
+  --surface-hover: #3c3f46;
+  --line: #474b53;
+  --text: #e6e3dd; /* 따뜻한 미색 */
+  --text-soft: #aba8a1;
+
+  /* 채도를 낮춘 파스텔 포인트 */
+  --accent: #a9bce3; /* 차분한 하늘색: 주요 버튼, 강조 */
+  --accent-hover: #b9c8e8;
+  --accent-soft: rgb(169 188 227 / 13%);
+  --on-accent: #23252b; /* 파스텔 위 글자 */
+  --mint: #9fd1ba;
+  --peach: #e6bd9e;
+  --pink: #e2a8b2;
+  --lilac: #c3b4e0;
+  --danger: var(--pink);
+  --success: var(--mint);
 
   font-family: 'Noto Sans KR', sans-serif;
   line-height: 1.6;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
 }
 
 * {
@@ -40,100 +58,54 @@ input {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* 칠판과 목록의 왼쪽·오른쪽 끝을 맞춘다 */
-.inner {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding-inline: clamp(20px, 4vw, 40px);
-}
+/* ---------- 버튼 ---------- */
 
-/* 위쪽 칠판: 서비스 소개와 논문을 적는 곳 */
-.board {
-  padding-block: 28px 32px;
-  color: var(--chalk);
-  background: var(--board);
-}
-
-.brand {
-  font-weight: 700;
-  color: var(--chalk-yellow);
-}
-
-.board h1 {
-  margin: 12px 0 28px;
-  font-size: clamp(1.5rem, 3vw, 2.125rem);
-  font-weight: 900;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-  word-break: keep-all;
-  text-wrap: balance;
-}
-
-/* 입력 폼: 밑줄 위에 글씨를 쓰는 모양 */
-.paper-form {
-  display: grid;
-  gap: 22px;
-}
-
-.paper-form label {
-  display: block;
+button {
+  padding: 6px 14px;
   font-size: 0.875rem;
   font-weight: 500;
-}
-
-.paper-form input {
-  display: block;
-  width: 100%;
-  padding: 6px 0;
-  font-size: 1rem;
-  font-weight: 400;
   background: transparent;
-  border: 0;
-  border-bottom: 2px solid var(--ink-soft);
-  border-radius: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.paper-form input:focus {
-  outline: none;
-  border-bottom-color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink);
+button:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-soft);
 }
 
-.paper-form .title-input {
-  font-size: 1.25rem;
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
   font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
-.board .paper-form {
-  grid-template-columns: 2fr 1.2fr 1.4fr auto;
-  align-items: end;
+button.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-.board .paper-form .title-input {
+button.primary.large {
+  padding: 11px 30px;
   font-size: 1rem;
 }
 
-.board .paper-form .error {
-  grid-column: 1 / -1;
-  order: 1;
-}
-
-.board .paper-form input {
-  border-bottom-color: var(--board-line);
-}
-
-.board .paper-form input:focus {
-  border-bottom-color: var(--chalk-yellow);
-  box-shadow: 0 2px 0 var(--chalk-yellow);
-}
-
-.board .paper-form input::placeholder {
-  color: #a9c2b7;
+button.danger {
+  color: var(--on-accent);
+  background: var(--danger);
+  border-color: var(--danger);
 }
 
 .actions {
@@ -143,103 +115,328 @@ input {
   gap: 8px;
 }
 
-button {
-  padding: 5px 12px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: currentColor;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-button.primary {
-  color: var(--chalk);
-  background: var(--board);
-  border-color: var(--board);
-}
-
-.board button.primary {
-  padding: 10px 22px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--chalk-yellow);
-  border-color: var(--chalk-yellow);
-}
-
-button.danger {
-  color: var(--paper);
-  background: var(--red);
-  border-color: var(--red);
-}
-
 .error {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--red);
+  color: var(--danger);
 }
 
-.board .error {
-  color: var(--chalk-yellow);
-}
-
-/* 아래쪽 목록 */
-.papers {
-  padding-block: 36px 80px;
-}
-
-.papers h2 {
-  padding-bottom: 16px;
-  font-size: 1rem;
+.count {
+  padding: 0 9px;
+  font-size: 0.75rem;
   font-weight: 700;
-  border-bottom: 2px solid var(--ink);
+  color: var(--on-accent);
+  background: var(--lilac);
+  border-radius: 999px;
 }
 
-.notice {
-  padding: 24px 0;
-  color: var(--ink-soft);
+/* ---------- 전체 틀: 왼쪽 사이드탭 + 오른쪽 본문 ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: 100vh;
 }
 
-.notice button {
-  margin-top: 12px;
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100vh;
+  padding: 20px 14px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  font-size: 1.125rem;
+  font-weight: 900;
+  border: 0;
+}
+
+.brand:hover {
+  background: transparent;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--lilac));
+  border-radius: 9px;
+}
+
+.new-paper {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+/* 사이드탭의 최근 올린 논문 (로그인했을 때) */
+.recent-side {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* 목록이 길어지면 이 안에서만 스크롤 */
+}
+
+.recent-side h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.recent-side ul {
+  overflow-y: auto;
+}
+
+.paper-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: left;
+  border: 0;
+}
+
+.paper-link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.paper-link span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.paper-link:hover {
+  background: var(--surface);
+}
+
+.paper-link.is-active {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.paper-link.is-active svg {
+  stroke: var(--accent);
+}
+
+.side-notice {
+  padding: 8px 6px;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+.side-notice button {
+  margin-top: 8px;
+}
+
+.side-hint {
+  margin-top: 8px;
+  padding: 14px;
+  line-height: 1.55;
+  font-size: 0.8125rem;
+  color: var(--text-soft);
+  background: var(--surface);
+  border-radius: 10px;
+  border-left: 3px solid var(--lilac);
+  word-break: keep-all;
+}
+
+.side-hint strong {
+  color: var(--text);
+}
+
+.main {
+  min-width: 0;
+}
+
+/* 본문 위 줄: 오른쪽 끝에 로그인 */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px clamp(20px, 4vw, 40px) 0;
+}
+
+.my-papers-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-weight: 700;
+  background: var(--surface);
+}
+
+.my-papers-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.login {
+  padding: 8px 20px;
+  font-weight: 700;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.login:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.content {
+  padding: 20px clamp(20px, 5vw, 64px) 96px;
+}
+
+/* 방금 올린 논문은 잠깐 반짝여서 어디 들어갔는지 보이게 한다 */
+.is-new {
+  animation: flash 1.6s ease-out 2;
+}
+
+@keyframes flash {
+  0% {
+    background: rgb(169 226 201 / 30%);
+  }
+}
+
+/* ---------- 홈 ---------- */
+
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.hero-sub {
+  margin: 8px 0 28px;
+  color: var(--text-soft);
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  border-radius: 18px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.upload-box.is-dragging {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.upload-box.is-uploading {
+  opacity: 0.75;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.upload-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.upload-or {
+  margin: 6px 0 14px;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+.upload-limit {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  color: var(--text-soft);
+}
+
+/* ---------- 논문 상세 (J의 PaperItem·PaperForm을 그대로 씀) ---------- */
+
+.detail {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.back {
+  margin-bottom: 20px;
+  padding: 6px 10px;
+  color: var(--text-soft);
+  border: 0;
 }
 
 .paper {
-  padding: 24px 0 20px;
-  border-bottom: 1px solid var(--line);
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
 }
 
 .paper h3 {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .paper h3 a {
   color: inherit;
-  text-decoration-color: var(--board-line);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
 
-.paper h3 a:hover {
-  text-decoration-color: currentColor;
-}
-
 .authors {
-  margin-top: 4px;
-  color: var(--ink-soft);
+  margin-top: 6px;
+  color: var(--text-soft);
   overflow-wrap: anywhere;
 }
 
@@ -253,19 +450,189 @@ button.danger {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  min-height: 34px;
-  margin-top: 14px;
+  margin-top: 24px;
+  padding-top: 16px;
   font-size: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
+  border-top: 1px solid var(--line);
 }
 
+.paper-form {
+  display: grid;
+  gap: 20px;
+}
+
+.paper-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.paper-form input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.paper-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.paper-form .title-input {
+  font-weight: 700;
+}
+
+/* ---------- 메시지 창 ---------- */
+
+.message-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 28px 28px 22px;
+  color: var(--text);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+}
+
+.message-dialog::backdrop {
+  background: rgb(20 23 30 / 55%);
+}
+
+.message-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  font-size: 1.375rem;
+  font-weight: 900;
+  color: var(--on-accent);
+  background: var(--danger);
+  border-radius: 50%;
+}
+
+.message-dialog-icon.info {
+  font-family: Georgia, serif;
+  background: var(--accent);
+}
+
+.message-dialog h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.message-dialog p {
+  margin: 8px 0 22px;
+  color: var(--text-soft);
+  word-break: keep-all;
+}
+
+.message-dialog button {
+  min-width: 120px;
+  padding: 9px 20px;
+}
+
+/* ---------- 잠깐 뜨는 알림 ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: calc(50% + 124px); /* 사이드탭을 뺀 본문 가운데 */
+  max-width: calc(100vw - 420px);
+  padding: 12px 20px;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--surface-hover);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--success);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 30%);
+  transform: translateX(-50%);
+  animation: rise 0.2s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* ---------- 맨 위로 / 맨 아래로 ---------- */
+
+.scroll-buttons {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.scroll-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+}
+
+.scroll-buttons button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.scroll-buttons button:hover:not(:disabled) svg {
+  stroke: var(--on-accent);
+}
+
+.scroll-buttons svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 좁은 화면: 사이드탭을 위로 ---------- */
+
 @media (max-width: 800px) {
-  .board .paper-form {
+  .app {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
-  .board .paper-form .error {
-    order: 0;
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toast {
+    left: 50%;
+    max-width: calc(100vw - 100px);
   }
 }
