@@ -4,6 +4,8 @@ import com.feynote.feynote.paper.PaperNotFoundException;
 import com.feynote.feynote.security.upload.InvalidUploadFileException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -23,5 +25,17 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(PaperNotFoundException.class)
     public ProblemDetail handlePaperNotFound(PaperNotFoundException e){
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail handleInvalidRequest(MethodArgumentNotValidException e){
+        FieldError fieldError = e.getBindingResult().getFieldError();
+
+        String message = "입력한 내용을 확인해 주세요.";
+        if (fieldError != null) {
+            message = fieldError.getDefaultMessage();
+        }
+
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, message);
     }
 }
