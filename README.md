@@ -38,11 +38,22 @@
 3. 서버를 실행합니다: `./gradlew bootRun`
 4. http://localhost:8080/actuator/health 에서 `{"status":"UP"}`이 보이면 성공입니다.
 
+화면은 터미널을 하나 더 열어 실행합니다. (필요한 것: Node.js)
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+http://localhost:5173 에서 열립니다. `/api` 요청은 8080의 Spring 서버로 넘어갑니다.
+
 > 로컬 DB는 5433 포트를 씁니다(다른 프로젝트의 5432와 겹치지 않게).
 
 ## 기술 스택
 
 - Backend: Java 21, Spring Boot 4
+- Frontend: React, Vite
 - Database: PostgreSQL
 - Infra: Docker
 - AI: Ollama 로컬 LLM (모델 선정 중)
