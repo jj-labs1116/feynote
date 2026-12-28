@@ -491,6 +491,51 @@ button.danger {
   font-weight: 700;
 }
 
+/* ---------- 내 논문 목록 ---------- */
+
+.my-papers {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.my-papers h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.my-papers ul {
+  display: grid;
+  gap: 14px;
+}
+
+/* 목록에서는 여러 편이 한눈에 보이게 상세보다 작게 */
+.my-papers .paper {
+  padding: 20px 24px;
+  border-top-width: 1px;
+}
+
+.my-papers .paper h3 {
+  font-size: 1.125rem;
+}
+
+.my-papers .paper-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.my-papers-notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--text-soft);
+}
+
 /* ---------- 메시지 창 ---------- */
 
 .message-dialog {
